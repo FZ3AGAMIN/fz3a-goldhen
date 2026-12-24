@@ -1,40 +1,60 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FZ3A GOLDHEN</title>
+<title>FAZ3A GOLDHEN</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-background:#000;
-color:white;
-font-family:Arial,sans-serif;
-text-align:center;
-}
-main{
-min-height:100vh;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-padding:20px;
-}
-h1{
-color:#80ff00;
-font-size:30px;
-}
-p{color:white;font-size:18px}
+body{margin:0;background:#05080d;color:white;font-family:Arial;text-align:center}
+header{padding:25px;background:linear-gradient(120deg,#06162c,#102b45);border-bottom:2px solid #21b7ff}
+h1{color:#39c5ff;font-size:30px}
+main{max-width:650px;margin:auto;padding:20px}
+.logo{width:190px;height:190px;object-fit:contain;border-radius:50%;border:3px solid #25c4ff;margin:20px auto}
+.panel{background:#101b28;border:1px solid #23658a;border-radius:15px;padding:20px;margin-top:18px}
+h2{color:#5bd1ff}
+select,button{width:100%;padding:15px;margin-top:12px;border-radius:9px;font-size:17px}
+select{background:#07121d;color:white;border:1px solid #38bfff}
+button{background:#087eb5;color:white;border:0;font-weight:bold}
+.note{color:#b7c8d6;font-size:14px;line-height:1.8}
+footer{padding:25px;color:#75a5bd}
 </style>
 </head>
 <body>
+<header>
+<h1>FAZ3A GOLDHEN</h1>
+PLAYSTATION 4 HOST
+</header>
 <main>
-<h1>FZ3A GOLDHEN</h1>
-<p>WELCOME TO FZ3A</p>
-<p>PS4 GOLDHEN HOST</p>
-<p>صالة فزعة</p>
+<img class="logo" src="file_000000008ca081f4b6c31ebf65f42556.png" alt="صالة فزعة">
+<h2>WELCOME TO FAZ3A</h2>
+<div class="panel">
+<h2>PS4 SYSTEM VERSION</h2>
+<select id="version">
+<option value="">اختر إصدار النظام</option>
+<option>5.00</option>
+<option>6.00</option>
+<option>7.00</option>
+<option>8.00</option>
+<option>9.00</option>
+<option>10.00</option>
+<option>11.00</option>
+<option>12.00</option>
+<option>13.00</option>
+<option>14.02</option>
+</select>
+<button onclick="checkVersion()">فحص الإصدار</button>
+<p id="result" class="note">اختر إصدار جهازك لمعرفة معلومات التوافق.</p>
+</div>
+<p class="note">واجهة معلومات FAZ3A GOLDHEN</p>
 </main>
+<footer>صالة فزعة © 2026</footer>
+<script>
+function checkVersion(){
+let v=document.getElementById('version').value;
+document.getElementById('result').textContent=
+v?'الإصدار المحدد: '+v+' — يلزم التحقق من توافق ملفات التشغيل قبل الاستخدام.':'يرجى اختيار إصدار النظام أولاً.';
+}
+</script>
 </body>
 </html>
