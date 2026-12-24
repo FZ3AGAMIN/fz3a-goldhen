@@ -8,14 +8,15 @@
 *{box-sizing:border-box}
 body{margin:0;background:#05080d;color:white;font-family:Arial;text-align:center}
 header{padding:25px;background:linear-gradient(120deg,#06162c,#102b45);border-bottom:2px solid #21b7ff}
-h1{color:#39c5ff;font-size:30px}
+h1{color:#39c5ff;font-size:30px;margin:0}
 main{max-width:650px;margin:auto;padding:20px}
 .logo{width:190px;height:190px;object-fit:contain;border-radius:50%;border:3px solid #25c4ff;margin:20px auto}
 .panel{background:#101b28;border:1px solid #23658a;border-radius:15px;padding:20px;margin-top:18px}
 h2{color:#5bd1ff}
 select,button{width:100%;padding:15px;margin-top:12px;border-radius:9px;font-size:17px}
 select{background:#07121d;color:white;border:1px solid #38bfff}
-button{background:#087eb5;color:white;border:0;font-weight:bold}
+button{background:#087eb5;color:white;border:0;font-weight:bold;cursor:pointer}
+.status{color:#25c4ff;font-size:18px;font-weight:bold;margin:15px 0}
 .note{color:#b7c8d6;font-size:14px;line-height:1.8}
 footer{padding:25px;color:#75a5bd}
 </style>
@@ -23,37 +24,83 @@ footer{padding:25px;color:#75a5bd}
 <body>
 <header>
 <h1>FAZ3A GOLDHEN</h1>
-PLAYSTATION 4 HOST
+<p>PLAYSTATION 4 AUTO HOST</p>
 </header>
 <main>
 <img class="logo" src="./file_000000008ca081f4b6c31ebf65f42556.png" alt="صالة فزعة">
 <h2>WELCOME TO FAZ3A</h2>
+
 <div class="panel">
-<h2>PS4 SYSTEM VERSION</h2>
+<h2>حالة النظام التلقائية</h2>
+<p id="auto-status" class="status">جاري فحص إصدار جهاز PS4 تلقائياً...</p>
+<p id="sub-note" class="note">يرجى الانتظار لحظات، سيتم توجيهك وتفعيل GoldHEN تلقائياً.</p>
+
+<hr style="border-color:#23658a;margin:20px 0">
+
+<h3>اختيار يدوي (في حال عدم التوجيه التلقائي)</h3>
 <select id="version">
 <option value="">اختر إصدار النظام</option>
-<option>5.00</option>
-<option>6.00</option>
-<option>7.00</option>
-<option>8.00</option>
-<option>9.00</option>
-<option>10.00</option>
-<option>11.00</option>
-<option>12.00</option>
-<option>13.00</option>
-<option>14.02</option>
+<option value="505">5.05</option>
+<option value="672">6.72</option>
+<option value="755">7.55</option>
+<option value="900">9.00</option>
+<option value="1100">11.00 (يتطلب كابل شبكة PPPwn)</option>
 </select>
-<button onclick="checkVersion()">فحص الإصدار</button>
-<p id="result" class="note">اختر إصدار جهازك لمعرفة معلومات التوافق.</p>
+<button onclick="manualGo()">تشغيل التفعيل</button>
 </div>
-<p class="note">واجهة معلومات FAZ3A GOLDHEN</p>
 </main>
 <footer>صالة فزعة © 2026</footer>
+
 <script>
-function checkVersion(){
-let v=document.getElementById('version').value;
-document.getElementById('result').textContent=
-v?'الإصدار المحدد: '+v+' — يلزم التحقق من توافق ملفات التشغيل قبل الاستخدام.':'يرجى اختيار إصدار النظام أولاً.';
+window.onload = function() {
+    var ua = navigator.userAgent;
+    var statusEl = document.getElementById('auto-status');
+    var noteEl = document.getElementById('sub-note');
+
+    // فحص ما إذا كان المتصفح هو متصفح PS4
+    if (ua.indexOf("PlayStation 4") !== -1) {
+        var fwMatch = ua.match(/PlayStation 4\/([0-9]+\.[0-9]+)/);
+        if (fwMatch && fwMatch[1]) {
+            var fw = fwMatch[1];
+            statusEl.textContent = "تم اكتشاف نظام PS4 إصدار: " + fw;
+
+            if (fw === "9.00") {
+                noteEl.textContent = "جاري التحويل لتفعيل GoldHEN 9.00 تلقائياً...";
+                setTimeout(function(){ window.location.href = "./900/index.html"; }, 1500);
+            } else if (fw === "7.50" || fw === "7.51" || fw === "7.55") {
+                noteEl.textContent = "جاري التحويل لتفعيل GoldHEN 7.55 تلقائياً...";
+                setTimeout(function(){ window.location.href = "./755/index.html"; }, 1500);
+            } else if (fw === "6.72") {
+                noteEl.textContent = "جاري التحويل لتفعيل GoldHEN 6.72 تلقائياً...";
+                setTimeout(function(){ window.location.href = "./672/index.html"; }, 1500);
+            } else if (fw === "5.05") {
+                noteEl.textContent = "جاري التحويل لتفعيل GoldHEN 5.05 تلقائياً...";
+                setTimeout(function(){ window.location.href = "./505/index.html"; }, 1500);
+            } else if (parseFloat(fw) >= 9.03 && parseFloat(fw) <= 11.00) {
+                statusEl.style.color = "#ffae00";
+                noteEl.textContent = "الإصدار " + fw + " لا يدعم التفعيل المباشر من المتصفح، يحتاج أداة PPPwn عبر الكابل.";
+            } else {
+                statusEl.style.color = "#ff4d4d";
+                noteEl.textContent = "عذراً، هذا الإصدار (" + fw + ") غير مدعوم حالياً.";
+            }
+        }
+    } else {
+        statusEl.textContent = "أنت تتصفح من هاتف أو كمبيوتر";
+        noteEl.textContent = "عند فتح هذه الصفحة من متصفح PS4 سيعمل التوجيه تلقائياً.";
+    }
+};
+
+function manualGo() {
+    var v = document.getElementById('version').value;
+    if (!v) {
+        alert("يرجى اختيار إصدار النظام أولاً.");
+        return;
+    }
+    if (v === "1100") {
+        alert("إصدار 11.00 لا يعمل من المتصفح، يحتاج جهاز كمبيوتر أو قطعة P4 Tool.");
+    } else {
+        window.location.href = "./" + v + "/index.html";
+    }
 }
 </script>
 </body>
